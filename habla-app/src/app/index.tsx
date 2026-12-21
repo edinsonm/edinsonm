@@ -28,7 +28,7 @@ export default function Home() {
   return (
     <Screen back={false}>
       <View style={styles.wrap}>
-        <Text style={styles.hello}>¡Hablemos! 👋</Text>
+        <Text style={styles.hello}>Habla con Shani 👋</Text>
         <View style={styles.grid}>
           <BigButton
             emoji="🗣️"
@@ -84,7 +84,7 @@ export default function Home() {
 
 const styles = StyleSheet.create({
   wrap: { flex: 1, padding: 20 },
-  hello: { fontSize: 40, fontWeight: '900', color: COLORS.ink, textAlign: 'center', marginVertical: 12 },
+  hello: { fontSize: 34, fontWeight: '900', color: COLORS.ink, textAlign: 'center', marginVertical: 12 },
   grid: { flex: 1, gap: 16, justifyContent: 'center' },
   tile: { flex: 1 },
   parents: { alignSelf: 'center', padding: 12, marginTop: 8 },

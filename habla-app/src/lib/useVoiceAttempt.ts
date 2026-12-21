@@ -13,13 +13,13 @@ export type AttemptResult = 'voice' | 'silence' | 'denied' | 'error';
  * reconocimiento de voz no es fiable con niños de 2 años). Mide el volumen del
  * micrófono y celebra el esfuerzo.
  */
-export function useVoiceAttempt(maxMs = 4000) {
+export function useVoiceAttempt(maxMs = 6000) {
   const recorder = useAudioRecorder({ ...RecordingPresets.LOW_QUALITY, isMeteringEnabled: true });
   const [listening, setListening] = useState(false);
   const busy = useRef(false);
 
-  const listen = useCallback(async (): Promise<AttemptResult> => {
-    if (busy.current) return 'silence';
+  const listen = useCallback(async (onStart?: () => void): Promise<AttemptResult> => {
+    while (busy.current) await new Promise((r) => setTimeout(r, 100));
     busy.current = true;
     try {
       const perm = await requestRecordingPermissionsAsync();
@@ -28,6 +28,7 @@ export function useVoiceAttempt(maxMs = 4000) {
       await recorder.prepareToRecordAsync();
       recorder.record();
       setListening(true);
+      onStart?.();
 
       const samples: number[] = [];
       const start = Date.now();
